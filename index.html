@@ -1,135 +1,478 @@
 
 <!DOCTYPE html>
 <html lang="cs">
-<meta name="locale" content="cs-CZ">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Home</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg: #F5F2EA;
+            --card: #FFFFFF;
+            --green: #526B54;
+            --green-light: #E5EDE1;
+            --green-dark: #354A37;
+            --orange: #C58B55;
+            --orange-light: #F6E8D8;
+            --red: #B96860;
+            --red-light: #F6E1DE;
+            --text: #333B32;
+            --muted: #8A8D80;
+            --border: #EAE7DE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #f5f5f5;
-            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         h1 {
-            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 8px 0;
+            font-weight: 600;
+            color: var(--green-dark);
         }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .header-plant {
+            font-size: 58px;
+            background: var(--green-light);
+            width: 95px;
+            height: 95px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 30px;
+            transform: rotate(4deg);
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .summary-card {
+            padding: 22px;
+            border-radius: 20px;
+        }
+
+        .summary-card.green {
+            background: var(--green-light);
+        }
+
+        .summary-card.orange {
+            background: var(--orange-light);
+        }
+
+        .summary-label {
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .summary-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            margin: 10px 0 3px;
+        }
+
+        .summary-desc {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* SECTIONS */
 
         .section {
-            background: white;
-            padding: 20px;
-            margin-bottom: 25px;
-            border-radius: 12px;
+            margin-bottom: 35px;
         }
 
-        .chore {
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--green-dark);
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* CHORES */
+
+        .chores {
             display: grid;
-            grid-template-columns: 1fr 130px 150px;
-            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .chore-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .chore-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px #354A370A;
+        }
+
+        .chore-top {
+            display: flex;
             align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid #ddd;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
-        .date {
-            padding: 8px;
-            border-radius: 6px;
-            text-align: center;
+        .chore-icon {
+            background: var(--green-light);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 21px;
+            flex-shrink: 0;
         }
 
-        .green {
-            background: #b7e4c7;
+        .chore-name {
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        .orange {
-            background: #ffd6a5;
+        .chore-date-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 5px;
         }
 
-        .red {
-            background: #ffadad;
+        .chore-date {
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        input, button {
+        .chore-status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 20px;
+        }
+
+        .status-green {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .status-orange {
+            background: var(--orange-light);
+            color: #966633;
+        }
+
+        .status-red {
+            background: var(--red-light);
+            color: #9D4D46;
+        }
+
+        .chore-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        input {
+            font-family: inherit;
+            font-size: 13px;
+            min-width: 0;
+            width: 100%;
+            border: 1px solid var(--border);
+            background: #FAF9F6;
             padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
+            border-radius: 10px;
+            color: var(--text);
         }
+
+        input:focus {
+            outline: 2px solid #B6C8B2;
+            border-color: var(--green);
+        }
+
+        /* BUTTONS */
 
         button {
-            cursor: pointer;
-            background: #333;
-            color: white;
+            font-family: inherit;
             border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
         }
 
-        button:hover {
-            background: #555;
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .save-btn {
+            background: var(--green);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .save-btn:hover {
+            background: var(--green-dark);
+        }
+
+        /* TASKS */
+
+        .task-panel {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 20px;
         }
 
         .actions {
             display: flex;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
-        .task {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 12px;
-            background: #f0f0f0;
-            border-radius: 6px;
-            margin-bottom: 8px;
+        .action-btn {
+            background: var(--green-light);
+            color: var(--green-dark);
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
         }
 
-        .task button {
-            background: #52845e;
+        .action-btn:hover {
+            background: #D7E3D2;
+        }
+
+        .action-btn.shopping {
+            background: var(--orange-light);
+            color: #966633;
+        }
+
+        .action-btn.shopping:hover {
+            background: #EFDBC6;
         }
 
         .form {
             display: none;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
+            padding: 15px;
+            background: #FAF9F6;
+            border-radius: 14px;
         }
 
-        .form input {
-            width: 65%;
-            max-width: 350px;
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .form-title {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .cancel-btn {
+            background: #EAE7DE;
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            background: #FAF9F6;
+            border-radius: 13px;
+        }
+
+        .task-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .task-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--green-light);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .task-icon.shopping {
+            background: var(--orange-light);
+        }
+
+        .task-text {
+            font-size: 13px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .done-btn {
+            background: var(--green-light);
+            color: var(--green-dark);
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .done-btn:hover {
+            background: #D7E3D2;
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            padding: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 10px;
         }
 
         #status {
             text-align: center;
-            color: #777;
-            font-size: 13px;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 12px;
         }
 
-        @media (max-width: 600px) {
+        /* MOBILE */
+
+        @media (max-width: 650px) {
             body {
-                margin: 10px auto;
-                padding: 10px;
+                padding: 25px 14px;
             }
 
-            .chore {
+            h1 {
+                font-size: 34px;
+            }
+
+            .header-plant {
+                width: 70px;
+                height: 70px;
+                font-size: 40px;
+                border-radius: 22px;
+            }
+
+            .summary {
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 16px;
+            }
+
+            .chores {
                 grid-template-columns: 1fr;
-                gap: 6px;
             }
 
-            .chore input {
-                width: auto;
+            .chore-card {
+                padding: 18px;
             }
 
             .actions {
                 flex-direction: column;
             }
 
-            .form input {
-                width: 90%;
+            .action-btn {
+                width: 100%;
+            }
+
+            .task-panel {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 23px;
             }
         }
     </style>
@@ -137,177 +480,300 @@
 
 <body>
 
-    <h1>Our Home</h1>
-    <p style="text-align:center;">Naše společné bydlení</p>
+<div class="container">
 
-    <div class="section">
-        <h2>Pravidelné domácí práce</h2>
-        <div id="chores">Načítám domácí práce...</div>
+    <header class="header">
+        <div>
+            <div class="eyebrow">Naše společné bydlení</div>
+            <h1>Our Home <span style="color:#B96860;">♥</span></h1>
+            <div class="subtitle">Ať nám to doma hezky funguje.</div>
+        </div>
+
+        <div class="header-plant">🪴</div>
+    </header>
+
+    <div class="summary">
+        <div class="summary-card green">
+            <div class="summary-label">DOMÁCÍ PRÁCE</div>
+            <div class="summary-number" id="choreCount">6</div>
+            <div class="summary-desc">Pravidelných činností</div>
+        </div>
+
+        <div class="summary-card orange">
+            <div class="summary-label">ÚKOLY A NÁKUPY</div>
+            <div class="summary-number" id="taskCount">0</div>
+            <div class="summary-desc">K vyřízení</div>
+        </div>
     </div>
 
-    <div class="section">
-        <h2>Úkoly a nákupy</h2>
-
-        <div class="actions">
-            <button onclick="showForm('task')">+ Vytvořit úkol</button>
-            <button onclick="showForm('shopping')">+ Vytvořit nákup</button>
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <h2>Péče o domov</h2>
+                <div class="section-subtitle">Pravidelné činnosti a jejich poslední provedení</div>
+            </div>
         </div>
 
-        <div id="taskForm" class="form">
-            <input id="taskInput" placeholder="Co je potřeba udělat?">
-            <button onclick="addTask('task')">Potvrdit</button>
+        <div class="chores" id="chores">
+            <div class="empty">Načítám domácí práce...</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <h2>Co je potřeba</h2>
+                <div class="section-subtitle">Společný seznam úkolů a nákupů</div>
+            </div>
         </div>
 
-        <div id="shoppingForm" class="form">
-            <input id="shoppingInput" placeholder="Co je potřeba koupit?">
-            <button onclick="addTask('shopping')">Potvrdit</button>
+        <div class="task-panel">
+
+            <div class="actions">
+                <button class="action-btn" onclick="showForm('task')">
+                    ✎ &nbsp; Vytvořit úkol
+                </button>
+
+                <button class="action-btn shopping" onclick="showForm('shopping')">
+                    🛒 &nbsp; Vytvořit nákup
+                </button>
+            </div>
+
+            <div class="form" id="taskForm">
+                <div class="form-title">Nový úkol</div>
+
+                <div class="form-row">
+                    <input id="taskInput" placeholder="Co je potřeba udělat?">
+                    <button class="save-btn" onclick="addTask('task')">Přidat</button>
+                    <button class="cancel-btn" onclick="showForm(null)">Zrušit</button>
+                </div>
+            </div>
+
+            <div class="form" id="shoppingForm">
+                <div class="form-title">Nový nákup</div>
+
+                <div class="form-row">
+                    <input id="shoppingInput" placeholder="Co je potřeba koupit?">
+                    <button class="save-btn" onclick="addTask('shopping')">Přidat</button>
+                    <button class="cancel-btn" onclick="showForm(null)">Zrušit</button>
+                </div>
+            </div>
+
+            <div class="task-list" id="tasks">
+                <div class="empty">Načítám úkoly...</div>
+            </div>
+
         </div>
+    </section>
 
-        <div id="tasks">Načítám úkoly...</div>
-    </div>
+    <div id="status">Připojuji databázi...</div>
 
-    <p id="status">Připojuji databázi...</p>
+    <div class="footer">Vytvořeno s láskou pro náš společný domov ♥</div>
 
-    <script type="module">
+</div>
 
-        import { initializeApp } from
-            "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+<script type="module">
 
-        import {
-            getFirestore,
-            collection,
-            doc,
-            setDoc,
-            addDoc,
-            deleteDoc,
-            onSnapshot,
-            getDocs
-        } from
-            "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { initializeApp } from
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-        // FIREBASE CONFIG
-        // Nahraď tento objekt svou konfigurací z Firebase Console.
+    import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        addDoc,
+        deleteDoc,
+        onSnapshot,
+        getDocs
+    } from
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAQyr-NUlkMumtiYNAvq3YkiEESAtZwQ40",
-            authDomain: "our-home-8e9ed.firebaseapp.com",
-            projectId: "our-home-8e9ed",
-            storageBucket: "our-home-8e9ed.firebasestorage.app",
-            messagingSenderId: "65515562088",
-            appId: "1:65515562088:web:f3e99ac78f3005ba9f07dd"
-        };
+    // VLOŽ SEM SVŮJ PŮVODNÍ FIREBASE CONFIG
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+    const firebaseConfig = {
+        apiKey: "AIzaSyAQyr-NUlkMumtiYNAvq3YkiEESAtZwQ40",
+        authDomain: "our-home-8e9ed.firebaseapp.com",
+        projectId: "our-home-8e9ed",
+        storageBucket: "our-home-8e9ed.firebasestorage.app",
+        messagingSenderId: "65515562088",
+        appId: "1:65515562088:web:f3e99ac78f3005ba9f07dd"
+    };
 
-        const choresRef = collection(db, "chores");
-        const tasksRef = collection(db, "tasks");
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-        const initialChores = [
-            { id: "plants", name: "Zalévání kytek" },
-            { id: "toilet", name: "Úklid záchodu" },
-            { id: "rugs", name: "Praní koberečků" },
-            { id: "towels", name: "Praní ručníků" },
-            { id: "bedding", name: "Převlékání povlečení a prostěradla" },
-            { id: "drains", name: "Krtkování odpadů" }
-        ];
+    const choresRef = collection(db, "chores");
+    const tasksRef = collection(db, "tasks");
 
-        async function initializeChores() {
-            const snapshot = await getDocs(choresRef);
+    const initialChores = [
+        { id: "plants", name: "Zalévání kytek", icon: "🪴" },
+        { id: "bedding", name: "Převlékání povlečení a prostěradla", icon: "🛏️" },
+        { id: "toilet", name: "Úklid záchodu", icon: "🧽" },
+        { id: "rugs", name: "Praní koberečků", icon: "🧺" },
+        { id: "towels", name: "Praní ručníků", icon: "🫧" },
+        { id: "drains", name: "Krtkování odpadů", icon: "🚿" }
+    ];
 
-            if (snapshot.empty) {
-                for (const chore of initialChores) {
-                    await setDoc(doc(choresRef, chore.id), {
-                        name: chore.name,
-                        lastDone: ""
-                    });
-                }
+    async function initializeChores() {
+        const snapshot = await getDocs(choresRef);
+
+        if (snapshot.empty) {
+            for (const chore of initialChores) {
+                await setDoc(doc(choresRef, chore.id), {
+                    name: chore.name,
+                    lastDone: ""
+                });
             }
         }
+    }
 
-        function getColor(dateString) {
-            if (!dateString) return "red";
-
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            const lastDone = new Date(dateString + "T00:00:00");
-            const days = Math.floor(
-                (today - lastDone) / (1000 * 60 * 60 * 24)
-            );
-
-            if (days < 7) return "green";
-            if (days < 14) return "orange";
-            return "red";
+    function getStatus(dateString) {
+        if (!dateString) {
+            return {
+                color: "red",
+                text: "Zatím neprovedeno"
+            };
         }
 
-        function formatDate(dateString) {
-            if (!dateString) return "Neprovedeno";
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
 
-            const [year, month, day] = dateString.split("-");
-            return `${day}.${month}.${year}`;
+        const lastDone = new Date(dateString + "T00:00:00");
+        const days = Math.floor(
+            (today - lastDone) / (1000 * 60 * 60 * 24)
+        );
+
+        if (days < 0) {
+            return {
+                color: "green",
+                text: "Zadáno do budoucna"
+            };
         }
 
-        onSnapshot(choresRef, snapshot => {
-            const container = document.getElementById("chores");
-            container.innerHTML = "";
+        if (days < 7) {
+            return {
+                color: "green",
+                text: "V posledním týdnu"
+            };
+        }
 
-            snapshot.forEach(documentSnapshot => {
-                const chore = documentSnapshot.data();
-                const id = documentSnapshot.id;
+        if (days < 14) {
+            return {
+                color: "orange",
+                text: "Před týdnem"
+            };
+        }
 
-                const row = document.createElement("div");
-                row.className = "chore";
+        return {
+            color: "red",
+            text: "Déle než dva týdny"
+        };
+    }
 
-                const name = document.createElement("strong");
-                name.textContent = chore.name;
+    function formatDate(dateString) {
+        if (!dateString) return "Zatím neprovedeno";
 
-                const lastDone = document.createElement("div");
-                lastDone.className = "date " + getColor(chore.lastDone);
-                lastDone.textContent = formatDate(chore.lastDone);
+        const [year, month, day] = dateString.split("-");
+        return `${day}. ${month}. ${year}`;
+    }
 
-                const input = document.createElement("input");
-                input.type = "date";
-                input.lang = "cs-CZ";
-                input.value = new Date().toLocaleDateString("en-CA");
+    onSnapshot(choresRef, snapshot => {
+        const container = document.getElementById("chores");
+        container.innerHTML = "";
 
-                const button = document.createElement("button");
-                button.textContent = "Uložit";
-                button.onclick = async () => {
-                    if (!input.value) return;
+        const chores = [];
 
-                    await setDoc(doc(choresRef, id), {
-                        ...chore,
-                        lastDone: input.value
-                    });
-
-                };
-
-                const controls = document.createElement("div");
-                controls.append(input, button);
-
-                row.append(name, lastDone, controls);
-                container.append(row);
+        snapshot.forEach(documentSnapshot => {
+            chores.push({
+                id: documentSnapshot.id,
+                ...documentSnapshot.data()
             });
         });
 
-        window.showForm = function(type) {
-            document.getElementById("taskForm").style.display =
-                type === "task" ? "block" : "none";
+        // Zachováme vlastní pořadí položek.
+        const orderedChores = initialChores.map(item =>
+            chores.find(chore => chore.id === item.id)
+        ).filter(Boolean);
 
-            document.getElementById("shoppingForm").style.display =
-                type === "shopping" ? "block" : "none";
-        };
+        document.getElementById("choreCount").textContent =
+            orderedChores.length;
 
-        window.addTask = async function(type) {
-            const input = document.getElementById(
-                type === "task" ? "taskInput" : "shoppingInput"
-            );
+        orderedChores.forEach(chore => {
+            const status = getStatus(chore.lastDone);
 
-            const text = input.value.trim();
+            const card = document.createElement("div");
+            card.className = "chore-card";
 
-            if (!text) return;
+            card.innerHTML = `
+                <div class="chore-top">
+                    <div class="chore-icon">${initialChores.find(c => c.id === chore.id)?.icon || "🏠"}</div>
+                    <div class="chore-name">${chore.name}</div>
+                </div>
 
+                <div class="chore-date-label">Naposledy provedeno</div>
+                <div class="chore-date">${formatDate(chore.lastDone)}</div>
+
+                <div class="chore-status status-${status.color}">
+                    ${status.text}
+                </div>
+
+                <div class="chore-controls">
+                    <input type="date" class="date-input">
+                    <button class="save-btn">Uložit</button>
+                </div>
+            `;
+
+            const input = card.querySelector(".date-input");
+            const button = card.querySelector(".save-btn");
+
+            button.onclick = async () => {
+                if (!input.value) {
+                    alert("Vyber datum provedení.");
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = "Ukládám...";
+
+                try {
+                    await setDoc(doc(choresRef, chore.id), {
+                        ...chore,
+                        lastDone: input.value
+                    });
+                } catch (error) {
+                    alert("Chyba při ukládání: " + error.message);
+                }
+
+                button.disabled = false;
+                button.textContent = "Uložit";
+            };
+
+            container.append(card);
+        });
+    });
+
+    window.showForm = function(type) {
+        document.getElementById("taskForm").style.display =
+            type === "task" ? "block" : "none";
+
+        document.getElementById("shoppingForm").style.display =
+            type === "shopping" ? "block" : "none";
+    };
+
+    window.addTask = async function(type) {
+        const input = document.getElementById(
+            type === "shopping" ? "shoppingInput" : "taskInput"
+        );
+
+        const text = input.value.trim();
+
+        if (!text) {
+            alert("Zadej popis položky.");
+            return;
+        }
+
+        try {
             await addDoc(tasksRef, {
                 text: text,
                 type: type,
@@ -315,46 +781,75 @@
             });
 
             input.value = "";
-        };
+            showForm(null);
 
-        onSnapshot(tasksRef, snapshot => {
-            const container = document.getElementById("tasks");
-            container.innerHTML = "";
+        } catch (error) {
+            alert("Chyba při vytváření: " + error.message);
+        }
+    };
 
-            snapshot.forEach(documentSnapshot => {
-                const task = documentSnapshot.data();
-                const id = documentSnapshot.id;
+    onSnapshot(tasksRef, snapshot => {
+        const container = document.getElementById("tasks");
+        container.innerHTML = "";
 
-                const row = document.createElement("div");
-                row.className = "task";
+        document.getElementById("taskCount").textContent =
+            snapshot.size;
 
-                const text = document.createElement("span");
-                text.textContent =
-                    (task.type === "shopping" ? "🛒 " : "📌 ") + task.text;
+        if (snapshot.empty) {
+            container.innerHTML =
+                '<div class="empty">Zatím tu nic není. Všechno vyřízeno! ✨</div>';
+            return;
+        }
 
-                const button = document.createElement("button");
-                button.textContent = "Hotovo";
-                button.onclick = async () => {
-                    await deleteDoc(doc(tasksRef, id));
-                };
+        snapshot.forEach(documentSnapshot => {
+            const task = documentSnapshot.data();
+            const id = documentSnapshot.id;
 
-                row.append(text, button);
-                container.append(row);
-            });
+            const row = document.createElement("div");
+            row.className = "task-item";
+
+            const content = document.createElement("div");
+            content.className = "task-content";
+
+            const icon = document.createElement("div");
+            icon.className = "task-icon" +
+                (task.type === "shopping" ? " shopping" : "");
+
+            icon.textContent =
+                task.type === "shopping" ? "🛒" : "✎";
+
+            const text = document.createElement("div");
+            text.className = "task-text";
+            text.textContent = task.text;
+
+            content.append(icon, text);
+
+            const button = document.createElement("button");
+            button.className = "done-btn";
+            button.textContent = "✓ Hotovo";
+
+            button.onclick = async () => {
+                await deleteDoc(doc(tasksRef, id));
+            };
+
+            row.append(content, button);
+            container.append(row);
+        });
+    });
+
+    initializeChores()
+        .then(() => {
+            document.getElementById("status").textContent =
+                "● Synchronizace aktivní";
+        })
+        .catch(error => {
+            document.getElementById("status").textContent =
+                "Chyba připojení: " + error.message;
+
+            console.error(error);
         });
 
-        initializeChores()
-            .then(() => {
-                document.getElementById("status").textContent =
-                    "Databáze připojena. Synchronizace aktivní.";
-            })
-            .catch(error => {
-                document.getElementById("status").textContent =
-                    "Chyba připojení: " + error.message;
-                console.error(error);
-            });
-
-    </script>
+</script>
 
 </body>
 </html>

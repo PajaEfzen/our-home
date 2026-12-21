@@ -5,18 +5,354 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+        }
+
+        .chore {
+            display: grid;
+            grid-template-columns: 1fr 130px 150px;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .date {
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .green {
+            background: #b7e4c7;
+        }
+
+        .orange {
+            background: #ffd6a5;
+        }
+
+        .red {
+            background: #ffadad;
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            cursor: pointer;
+            background: #333;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .task button {
+            background: #52845e;
+        }
+
+        .form {
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .form input {
+            width: 65%;
+            max-width: 350px;
+        }
+
+        #status {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 10px auto;
+                padding: 10px;
+            }
+
+            .chore {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            .chore input {
+                width: auto;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .form input {
+                width: 90%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <h1>Our Home</h1>
-    <p>Naše společné bydlení</p>
+    <p style="text-align:center;">Naše společné bydlení</p>
 
-    <h2>Pravidelné domácí práce</h2>
+    <div class="section">
+        <h2>Pravidelné domácí práce</h2>
+        <div id="chores">Načítám domácí práce...</div>
+    </div>
 
-    <h2>Úkoly a nákupy</h2>
+    <div class="section">
+        <h2>Úkoly a nákupy</h2>
 
-    <button>Vytvořit úkol</button>
-    <button>Vytvořit nákup</button>
+        <div class="actions">
+            <button onclick="showForm('task')">+ Vytvořit úkol</button>
+            <button onclick="showForm('shopping')">+ Vytvořit nákup</button>
+        </div>
+
+        <div id="taskForm" class="form">
+            <input id="taskInput" placeholder="Co je potřeba udělat?">
+            <button onclick="addTask('task')">Potvrdit</button>
+        </div>
+
+        <div id="shoppingForm" class="form">
+            <input id="shoppingInput" placeholder="Co je potřeba koupit?">
+            <button onclick="addTask('shopping')">Potvrdit</button>
+        </div>
+
+        <div id="tasks">Načítám úkoly...</div>
+    </div>
+
+    <p id="status">Připojuji databázi...</p>
+
+    <script type="module">
+
+        import { initializeApp } from
+            "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            addDoc,
+            deleteDoc,
+            onSnapshot,
+            getDocs
+        } from
+            "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        // FIREBASE CONFIG
+        // Nahraď tento objekt svou konfigurací z Firebase Console.
+
+        const firebaseConfig = {
+            apiKey: "SEM_VLOZ_SVUJ_API_KEY",
+            authDomain: "our-home-8e9ed.firebaseapp.com",
+            projectId: "our-home-8e9ed",
+            storageBucket: "our-home-8e9ed.firebasestorage.app",
+            messagingSenderId: "65515562088",
+            appId: "1:65515562088:web:f3e99ac78f3005ba9f07dd"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const choresRef = collection(db, "chores");
+        const tasksRef = collection(db, "tasks");
+
+        const initialChores = [
+            { id: "plants", name: "Zalévání kytek" },
+            { id: "toilet", name: "Úklid záchodu" },
+            { id: "rugs", name: "Praní koberečků" },
+            { id: "towels", name: "Praní ručníků" },
+            { id: "bedding", name: "Převlékání povlečení a prostěradla" },
+            { id: "drains", name: "Krtkování odpadů" }
+        ];
+
+        async function initializeChores() {
+            const snapshot = await getDocs(choresRef);
+
+            if (snapshot.empty) {
+                for (const chore of initialChores) {
+                    await setDoc(doc(choresRef, chore.id), {
+                        name: chore.name,
+                        lastDone: ""
+                    });
+                }
+            }
+        }
+
+        function getColor(dateString) {
+            if (!dateString) return "red";
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const lastDone = new Date(dateString + "T00:00:00");
+            const days = Math.floor(
+                (today - lastDone) / (1000 * 60 * 60 * 24)
+            );
+
+            if (days < 7) return "green";
+            if (days < 14) return "orange";
+            return "red";
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return "Neprovedeno";
+
+            const [year, month, day] = dateString.split("-");
+            return `${day}.${month}.${year}`;
+        }
+
+        onSnapshot(choresRef, snapshot => {
+            const container = document.getElementById("chores");
+            container.innerHTML = "";
+
+            snapshot.forEach(documentSnapshot => {
+                const chore = documentSnapshot.data();
+                const id = documentSnapshot.id;
+
+                const row = document.createElement("div");
+                row.className = "chore";
+
+                const name = document.createElement("strong");
+                name.textContent = chore.name;
+
+                const lastDone = document.createElement("div");
+                lastDone.className = "date " + getColor(chore.lastDone);
+                lastDone.textContent = formatDate(chore.lastDone);
+
+                const input = document.createElement("input");
+                input.type = "date";
+                input.value = new Date().toLocaleDateString("en-CA");
+
+                const button = document.createElement("button");
+                button.textContent = "Uložit";
+                button.onclick = async () => {
+                    if (!input.value) return;
+
+                    await setDoc(doc(choresRef, id), {
+                        ...chore,
+                        lastDone: input.value
+                    });
+
+                };
+
+                const controls = document.createElement("div");
+                controls.append(input, button);
+
+                row.append(name, lastDone, controls);
+                container.append(row);
+            });
+        });
+
+        window.showForm = function(type) {
+            document.getElementById("taskForm").style.display =
+                type === "task" ? "block" : "none";
+
+            document.getElementById("shoppingForm").style.display =
+                type === "shopping" ? "block" : "none";
+        };
+
+        window.addTask = async function(type) {
+            const input = document.getElementById(
+                type === "task" ? "taskInput" : "shoppingInput"
+            );
+
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            await addDoc(tasksRef, {
+                text: text,
+                type: type,
+                created: new Date().toISOString()
+            });
+
+            input.value = "";
+        };
+
+        onSnapshot(tasksRef, snapshot => {
+            const container = document.getElementById("tasks");
+            container.innerHTML = "";
+
+            snapshot.forEach(documentSnapshot => {
+                const task = documentSnapshot.data();
+                const id = documentSnapshot.id;
+
+                const row = document.createElement("div");
+                row.className = "task";
+
+                const text = document.createElement("span");
+                text.textContent =
+                    (task.type === "shopping" ? "🛒 " : "📌 ") + task.text;
+
+                const button = document.createElement("button");
+                button.textContent = "Hotovo";
+                button.onclick = async () => {
+                    await deleteDoc(doc(tasksRef, id));
+                };
+
+                row.append(text, button);
+                container.append(row);
+            });
+        });
+
+        initializeChores()
+            .then(() => {
+                document.getElementById("status").textContent =
+                    "Databáze připojena. Synchronizace aktivní.";
+            })
+            .catch(error => {
+                document.getElementById("status").textContent =
+                    "Chyba připojení: " + error.message;
+                console.error(error);
+            });
+
+    </script>
 
 </body>
 </html>

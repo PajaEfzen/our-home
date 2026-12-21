@@ -527,7 +527,9 @@
         <div class="header-plant">🪴</div>
     </header>
 
-
+    <div class="new-tasks-stat hidden" id="newTasksStat">
+      <span id="newTasksCount">0</span> nových úkolů dnes
+    </div>
     
     <div class="summary">
         <div class="summary-card green">
@@ -563,11 +565,7 @@
                 <div class="section-subtitle">Společný seznam úkolů a nákupů</div>
             </div>
         </div>
-        
-        <div class="new-tasks-stat hidden" id="newTasksStat">
-              <span id="newTasksCount">0</span> nových úkolů dnes
-            </div>
-        
+
         <div class="task-panel">
 
             <div class="actions">
@@ -851,8 +849,6 @@
             visibleTasks.filter(task => !task.completedAt).length;
 
         // Počet úkolů a nákupů přidaných dnes (český lokální čas).
-        const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const tomorrowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
         let newTasksToday = 0;

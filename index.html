@@ -282,6 +282,27 @@
             background: var(--green-dark);
         }
 
+
+        .new-tasks-stat {
+              background: #e8eee1;
+              color: #526b4c;
+              border: 1px solid #cbd9c3;
+              border-radius: 16px;
+              padding: 14px 20px;
+              margin-bottom: 14px;
+              font-weight: 700;
+              text-align: center;
+              font-size: 15px;
+            }
+            
+            .new-tasks-stat span {
+              font-size: 22px;
+              font-weight: 800;
+            }
+            
+            .hidden {
+              display: none !important;
+            }
         /* TASKS */
 
         .task-panel {
@@ -491,6 +512,10 @@
         <div class="header-plant">🪴</div>
     </header>
 
+    <div class="new-tasks-stat hidden" id="newTasksStat">
+      <span id="newTasksCount">0</span> nových úkolů dnes
+    </div>
+    
     <div class="summary">
         <div class="summary-card green">
             <div class="summary-label">DOMÁCÍ PRÁCE</div>
@@ -793,6 +818,31 @@
 
         document.getElementById("taskCount").textContent =
             snapshot.size;
+
+        // Počet úkolů a nákupů přidaných dnes (český lokální čas).
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const tomorrowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+
+        let newTasksToday = 0;
+        snapshot.forEach(documentSnapshot => {
+            const task = documentSnapshot.data();
+            if (!task.created) return;
+
+            const createdDate = new Date(task.created);
+            if (createdDate >= todayStart && createdDate < tomorrowStart) {
+                newTasksToday++;
+            }
+        });
+
+        const newTasksStat = document.getElementById("newTasksStat");
+        document.getElementById("newTasksCount").textContent = newTasksToday;
+
+        if (newTasksToday > 0) {
+            newTasksStat.classList.remove("hidden");
+        } else {
+            newTasksStat.classList.add("hidden");
+        }
 
         if (snapshot.empty) {
             container.innerHTML =

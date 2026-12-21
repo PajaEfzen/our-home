@@ -411,6 +411,21 @@
             overflow-wrap: anywhere;
         }
 
+        .task-item.completed {
+            opacity: 0.65;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .task-item.completed .done-btn {
+            background: #e2e2df;
+            color: #777;
+            cursor: default;
+        }
+
         .done-btn {
             background: var(--green-light);
             color: var(--green-dark);
@@ -512,7 +527,7 @@
         <div class="header-plant">🪴</div>
     </header>
 
-    
+
     
     <div class="summary">
         <div class="summary-card green">
@@ -548,9 +563,11 @@
                 <div class="section-subtitle">Společný seznam úkolů a nákupů</div>
             </div>
         </div>
-<div class="new-tasks-stat hidden" id="newTasksStat">
-      <span id="newTasksCount">0</span> nových úkolů dnes
-    </div>
+        
+        <div class="new-tasks-stat hidden" id="newTasksStat">
+              <span id="newTasksCount">0</span> nových úkolů dnes
+            </div>
+        
         <div class="task-panel">
 
             <div class="actions">
@@ -607,7 +624,7 @@
         doc,
         setDoc,
         addDoc,
-        deleteDoc,
+        updateDoc,
         onSnapshot,
         getDocs
     } from
@@ -816,8 +833,22 @@
         const container = document.getElementById("tasks");
         container.innerHTML = "";
 
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        // Zobrazujeme jen nesplněné úkoly a ty splněné během dneška.
+        const visibleTasks = [];
+        snapshot.forEach(documentSnapshot => {
+            const task = documentSnapshot.data();
+            if (task.completedAt) {
+                const completedDate = new Date(task.completedAt);
+                if (completedDate < todayStart) return;
+            }
+            visibleTasks.push({ ...task, id: documentSnapshot.id });
+        });
+
         document.getElementById("taskCount").textContent =
-            snapshot.size;
+            visibleTasks.filter(task => !task.completedAt).length;
 
         // Počet úkolů a nákupů přidaných dnes (český lokální čas).
         const now = new Date();
@@ -850,12 +881,18 @@
             return;
         }
 
-        snapshot.forEach(documentSnapshot => {
-            const task = documentSnapshot.data();
-            const id = documentSnapshot.id;
+        if (visibleTasks.length === 0) {
+            container.innerHTML =
+                '<div class="empty">Zatím tu nic není. Všechno vyřízeno! ✨</div>';
+            return;
+        }
+
+        visibleTasks.forEach(task => {
+            const id = task.id;
+            const isCompleted = Boolean(task.completedAt);
 
             const row = document.createElement("div");
-            row.className = "task-item";
+            row.className = "task-item" + (isCompleted ? " completed" : "");
 
             const content = document.createElement("div");
             content.className = "task-content";
@@ -875,10 +912,13 @@
 
             const button = document.createElement("button");
             button.className = "done-btn";
-            button.textContent = "✓ Hotovo";
+            button.textContent = isCompleted ? "✓ Splněno" : "✓ Hotovo";
+            button.disabled = isCompleted;
 
             button.onclick = async () => {
-                await deleteDoc(doc(tasksRef, id));
+                await updateDoc(doc(tasksRef, id), {
+                    completedAt: new Date().toISOString()
+                });
             };
 
             row.append(content, button);
